@@ -1,0 +1,42 @@
+{
+    "name": "C2000 (TI cl2000, CMake, CCS debug server)",
+
+    // "target": "build" skips Code Composer Studio (1.6 GB download): it
+    // compiles, but can't flash or debug.
+    "build": { "dockerfile": "Dockerfile", "target": "full" },
+
+    // USB for the XDS probe (flash/debug) and its UART /dev/ttyUSB0.
+    // --privileged exposes the host devices present when the container starts,
+    // and the /dev/bus/usb mount follows the probe when it re-enumerates.
+    // Plug the board in (Windows: run tools/attach_xds.ps1) BEFORE the
+    // container starts, or /dev/ttyUSB0 will be missing: then Rebuild/Reopen.
+    // The container has no udev, so the device nodes may be root-only:
+    // tools/usb_access.sh (on start, and in the flash/debug/terminal scripts)
+    // opens them up for the non-root user.
+    // linux/amd64: TI has no ARM Linux build of these tools.
+    "runArgs": ["--platform=linux/amd64", "--privileged", "-v", "/dev/bus/usb:/dev/bus/usb"],
+
+    // Container builds go to build/container-<type>, host builds to
+    // build/<type>: CMake caches absolute paths, which differ between the two.
+    "containerEnv": { "BUILD_DIR_PREFIX": "container-", "C2000_DEVCONTAINER": "1" },
+
+    // Non-root user (see Dockerfile); on a Linux host its UID is changed to
+    // yours, so files in build/ and .git are not owned by root.
+    "remoteUser": "dev",
+    "updateRemoteUserUID": true,
+
+    // The workspace is owned by the host user, not root: let git use it.
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+    "postStartCommand": "tools/usb_access.sh",
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    }
+}

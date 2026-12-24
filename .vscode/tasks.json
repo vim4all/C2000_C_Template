@@ -1,0 +1,112 @@
+{
+    // Thin wrappers around the run_*.sh scripts (run inside the dev container,
+    // or on a Linux host). Ctrl+Shift+B = Build Debug.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Debug",
+            "type": "shell",
+            "command": "./run_build.sh Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "owner": "cl2000",
+                "source": "cl2000",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^\"(.+?)\", line (\\d+)(?: \\(col\\. (\\d+)\\))?: (?:fatal )?(error|warning|remark|advice)(?: #([\\w-]+))?: (.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "code": 5,
+                    "message": 6
+                }
+            }
+        },
+        {
+            "label": "Build Release",
+            "type": "shell",
+            "command": "./run_build.sh Release",
+            "group": "build",
+            "problemMatcher": {
+                "owner": "cl2000",
+                "source": "cl2000",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^\"(.+?)\", line (\\d+)(?: \\(col\\. (\\d+)\\))?: (?:fatal )?(error|warning|remark|advice)(?: #([\\w-]+))?: (.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "code": 5,
+                    "message": 6
+                }
+            }
+        },
+        {
+            "label": "Flash Debug",
+            "type": "shell",
+            "command": "./run_rebuild.sh Debug",
+            "problemMatcher": {
+                "owner": "cl2000",
+                "source": "cl2000",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^\"(.+?)\", line (\\d+)(?: \\(col\\. (\\d+)\\))?: (?:fatal )?(error|warning|remark|advice)(?: #([\\w-]+))?: (.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "code": 5,
+                    "message": 6
+                }
+            }
+        },
+        {
+            "label": "Flash Release",
+            "type": "shell",
+            "command": "./run_rebuild.sh Release",
+            "problemMatcher": {
+                "owner": "cl2000",
+                "source": "cl2000",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^\"(.+?)\", line (\\d+)(?: \\(col\\. (\\d+)\\))?: (?:fatal )?(error|warning|remark|advice)(?: #([\\w-]+))?: (.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "code": 5,
+                    "message": 6
+                }
+            }
+        },
+        {
+            "label": "USB access",
+            "type": "shell",
+            "command": "tools/usb_access.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "Serial terminal",
+            "type": "shell",
+            "command": "./run_terminal.sh",
+            "problemMatcher": []
+        }
+    ]
+}

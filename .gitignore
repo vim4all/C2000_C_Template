@@ -1,0 +1,14 @@
+# Build output
+/build
+
+# IDE / editor (the shared VS Code configs are committed)
+/.vscode/*
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+!/.vscode/c_cpp_properties.json
+!/.vscode/extensions/
+/.idea
+/.cache
+compile_commands.json
+__pycache__/

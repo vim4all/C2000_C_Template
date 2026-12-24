@@ -1,0 +1,25 @@
+{
+    // F5: build Debug, flash it through the XDS probe, stop at main().
+    // "type": "c2000" comes from the small extension in .vscode/extensions/:
+    // install it once per container (Extensions view > Recommended).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug (XDS100v2)",
+            "type": "c2000",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/build/${env:BUILD_DIR_PREFIX}Debug/C2000_C_Template.out",
+            "ccxml": "${workspaceFolder}/targetConfigs/TMS320F28379D.ccxml",
+            "preLaunchTask": "Build Debug"
+        },
+        {
+            "name": "Attach (XDS100v2)",
+            "type": "c2000",
+            "request": "attach",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/build/${env:BUILD_DIR_PREFIX}Debug/C2000_C_Template.out",
+            "ccxml": "${workspaceFolder}/targetConfigs/TMS320F28379D.ccxml"
+        }
+    ]
+}

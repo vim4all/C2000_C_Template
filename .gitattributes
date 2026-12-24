@@ -1,0 +1,6 @@
+# LF everywhere, whatever core.autocrlf says on Windows: a CRLF .sh fails in
+# the (Linux) dev container with "$'\r': command not found". CubeMX writes
+# CRLF; this also keeps regeneration from showing as whole-file changes.
+* text=auto eol=lf
+# Windows-only host script
+*.ps1 text eol=crlf

@@ -1,0 +1,26 @@
+{
+    // Editor only: IntelliSense has no C28x mode, so it runs as a 32-bit
+    // compiler with cl2000's headers and predefined macros. In it int is 32
+    // bits; on the C28x int, and char, are 16.
+    "version": 4,
+    "env": {
+        // On a host without the dev container, set CGT_ROOT and C2000WARE_ROOT.
+        "driverlib": "${env:C2000WARE_ROOT}/driverlib/f2837xd/driverlib"
+    },
+    "configurations": [
+        {
+            "name": "F28379D",
+            "compilerPath": "",
+            "intelliSenseMode": "linux-gcc-x86",
+            "cStandard": "c11",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/device",
+                "${driverlib}",
+                "${env:CGT_ROOT}/include"
+            ],
+            "forcedInclude": ["${workspaceFolder}/tools/c28x_intellisense.h"],
+            "defines": ["CPU1", "_FLASH", "_LAUNCHXL_F28379D", "DEBUG"]
+        }
+    ]
+}

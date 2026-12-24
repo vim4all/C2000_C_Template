@@ -1,0 +1,45 @@
+{
+    "name": "c2000-debug",
+    "displayName": "C2000 debug (this project)",
+    "description": "F5 debugging of the C28x through TI's debug server (tools/c2000-dap)",
+    "version": "1.0.0",
+    "publisher": "local",
+    "license": "MIT",
+    "engines": { "vscode": "^1.89.0" },
+    "categories": ["Debuggers"],
+    "extensionKind": ["workspace"],
+    "main": "./extension.js",
+    "activationEvents": ["onDebugResolve:c2000"],
+    "contributes": {
+        "breakpoints": [{ "language": "c" }],
+        "debuggers": [
+            {
+                "type": "c2000",
+                "label": "C2000 (TI debug server)",
+                "languages": ["c"],
+                "configurationAttributes": {
+                    "launch": {
+                        "required": ["program", "ccxml"],
+                        "properties": {
+                            "program": { "type": "string", "description": "The .out to flash and debug" },
+                            "ccxml": { "type": "string", "description": "Target configuration: probe and chip" },
+                            "cwd": { "type": "string", "description": "Base directory for relative source paths" },
+                            "core": { "type": "string", "default": "C28xx_CPU1", "description": "Core name" },
+                            "flash": { "type": "boolean", "default": true, "description": "false: load symbols only" },
+                            "stopAtMain": { "type": "boolean", "default": true, "description": "Run to main() after flashing" }
+                        }
+                    },
+                    "attach": {
+                        "required": ["program", "ccxml"],
+                        "properties": {
+                            "program": { "type": "string", "description": "The .out running on the target" },
+                            "ccxml": { "type": "string", "description": "Target configuration: probe and chip" },
+                            "cwd": { "type": "string", "description": "Base directory for relative source paths" },
+                            "core": { "type": "string", "default": "C28xx_CPU1", "description": "Core name" }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}
